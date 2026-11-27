@@ -6,6 +6,7 @@
 #include <cassert>
 #include <cstdint>
 #include <cstdlib>
+#include <numbers>
 
 // NOLINTBEGIN(cppcoreguidelines-macro-usage)
 // Architecture
@@ -125,6 +126,12 @@
 
 namespace MathLib
 {
+    inline constexpr float RadToDegf = 180.0f / std::numbers::pi_v<float>;
+    inline constexpr float DegToRadf = std::numbers::pi_v<float> / 180.0f;
+
+    inline constexpr double RadToDegd = 180.0 / std::numbers::pi_v<double>;
+    inline constexpr double DegToRadd = std::numbers::pi_v<double> / 180.0;
+
     constexpr double DoubleEpsilon = 0.0001;
     constexpr float FloatEpsilon = 0.001f;
 
